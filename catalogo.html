@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Jeans</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <!-- Encabezado -->
+    <header
+      class="bg-blue-700 text-white p-4 shadow-md flex justify-between items-center"
+    >
+      <h1 class="text-xl font-bold">Catálogo de Jeans</h1>
+      <nav>
+        <a
+          href="index.html"
+          class="bg-white text-blue-700 px-3 py-1 rounded hover:bg-gray-200 text-sm"
+          >Volver a Inicio</a
+        >
+      </nav>
+    </header>
+
+    <!-- Barra de búsqueda y filtros -->
+    <section class="max-w-6xl mx-auto py-6 px-4">
+      <div
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+      >
+        <!-- Buscador -->
+        <input
+          type="text"
+          id="busqueda"
+          placeholder="Buscar jeans..."
+          class="w-full md:w-1/2 p-2 border rounded"
+          onkeyup="buscarProducto(this.value)"
+        />
+
+        <!-- Filtros -->
+        <div class="flex flex-wrap gap-2">
+          <button
+            onclick="filtrarCategoria('all')"
+            class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+          >
+            Todos
+          </button>
+          <button
+            onclick="filtrarCategoria('clasico')"
+            class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+          >
+            Clásico
+          </button>
+          <button
+            onclick="filtrarCategoria('slim')"
+            class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+          >
+            Slim Fit
+          </button>
+          <button
+            onclick="filtrarCategoria('rasgado')"
+            class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+          >
+            Rasgados
+          </button>
+          <button
+            onclick="filtrarCategoria('skinny')"
+            class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+          >
+            Skinny
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtros de tallas -->
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button
+          onclick="filtrarTalla('all')"
+          class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+        >
+          Todas las tallas
+        </button>
+        <button
+          onclick="filtrarTalla('28')"
+          class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+        >
+          28
+        </button>
+        <button
+          onclick="filtrarTalla('30')"
+          class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+        >
+          30
+        </button>
+        <button
+          onclick="filtrarTalla('32')"
+          class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+        >
+          32
+        </button>
+        <button
+          onclick="filtrarTalla('34')"
+          class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 text-sm"
+        >
+          34
+        </button>
+      </div>
+    </section>
+
+    <!-- Catálogo de productos -->
+    <main class="max-w-6xl mx-auto px-4 pb-10">
+      <div
+        id="listaProductos"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+      >
+        <!-- Producto 1 -->
+        <div
+          class="producto bg-white border rounded-lg shadow p-3"
+          data-categoria="clasico"
+          data-talla="32"
+        >
+          <img
+            class="w-full h-48 object-cover rounded"
+            src="imgs/1.avif"
+            alt="Jean Clásico Azul"
+          />
+          <h3 class="text-base font-bold mt-2">Jean Clásico Azul</h3>
+          <p class="text-gray-600 text-sm">Talla: 32</p>
+          <p class="text-gray-800 font-semibold">S/. 120.00</p>
+          <a
+            href="https://wa.me/51987654321?text=Hola, estoy interesado en el Jean Clásico Azul"
+            target="_blank"
+            class="mt-2 inline-block bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm"
+          >
+            WhatsApp
+          </a>
+        </div>
+
+        <!-- Producto 2 -->
+        <div
+          class="producto bg-white border rounded-lg shadow p-3"
+          data-categoria="slim"
+          data-talla="30"
+        >
+          <img
+            class="w-full h-48 object-cover rounded"
+            src="imgs/2.avif"
+            alt="Jean Slim Fit Negro"
+          />
+          <h3 class="text-base font-bold mt-2">Jean Slim Fit Negro</h3>
+          <p class="text-gray-600 text-sm">Talla: 30</p>
+          <p class="text-gray-800 font-semibold">S/. 140.00</p>
+          <a
+            href="https://wa.me/51987654321?text=Hola, estoy interesado en el Jean Slim Fit Negro"
+            target="_blank"
+            class="mt-2 inline-block bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm"
+          >
+            WhatsApp
+          </a>
+        </div>
+
+        <!-- Producto 3 -->
+        <div
+          class="producto bg-white border rounded-lg shadow p-3"
+          data-categoria="rasgado"
+          data-talla="34"
+        >
+          <img
+            class="w-full h-48 object-cover rounded"
+            src="imgs/3.avif"
+            alt="Jean Rasgado Urbano"
+          />
+          <h3 class="text-base font-bold mt-2">Jean Rasgado Urbano</h3>
+          <p class="text-gray-600 text-sm">Talla: 34</p>
+          <p class="text-gray-800 font-semibold">S/. 160.00</p>
+          <a
+            href="https://wa.me/51987654321?text=Hola, estoy interesado en el Jean Rasgado Urbano"
+            target="_blank"
+            class="mt-2 inline-block bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-3 mt-10 text-sm">
+      <p>&copy; 2025 Tienda de Jeans - Contacto: tuemail@ejemplo.com</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Buscar por texto
+      function buscarProducto(texto) {
+        const productos = document.querySelectorAll(".producto");
+        productos.forEach((p) => {
+          const nombre = p.querySelector("h3").textContent.toLowerCase();
+          p.style.display = nombre.includes(texto.toLowerCase())
+            ? "block"
+            : "none";
+        });
+      }
+
+      // Filtrar por categoría
+      function filtrarCategoria(cat) {
+        const productos = document.querySelectorAll(".producto");
+        productos.forEach((p) => {
+          const categoria = p.dataset.categoria;
+          p.style.display =
+            cat === "all" || categoria === cat ? "block" : "none";
+        });
+      }
+
+      // Filtrar por talla
+      function filtrarTalla(talla) {
+        const productos = document.querySelectorAll(".producto");
+        productos.forEach((p) => {
+          const tallaProd = p.dataset.talla;
+          p.style.display =
+            talla === "all" || tallaProd === talla ? "block" : "none";
+        });
+      }
+    </script>
+  </body>
+</html>
